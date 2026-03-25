@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fulanistan — Fouta Toro</title>
+  <meta name="description" content="Projet Fulanistan Fouta Toro. Patrimoine, santé de proximité, éducation et rayonnement du Fouta." />
+  <meta name="theme-color" content="#B71C1C" />
+  <link rel="icon" type="image/x-icon" href="./assets/favicon-fulanistan.ico" />
+  <link rel="shortcut icon" href="./assets/favicon-fulanistan.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--brand:#B71C1C;--ink:#141414;--muted:#5b5b5b;--bg:#fff;--border:#eaeaea}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+    a{color:var(--brand);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1160px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid var(--border);z-index:50}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{width:34px;height:34px;border-radius:8px;display:block}
+    .nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap;align-items:center}
+    .nav a{font-size:clamp(12px,1.6vw,16px);white-space:nowrap}
+    .nav a.cta{padding:10px 14px;border-radius:10px;background:var(--brand);color:#fff;border:1px solid #8f1515}
+    /* Sections */
+    section{padding:54px 0;border-top:1px solid var(--border)}
+    .hero{padding:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+    .hero img{display:block;width:100%;height:auto}
+    .intro{padding:36px 0}
+    .kicker{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:600;color:#fff;background:#b71c1c;padding:6px 10px;border:1px solid #8f1515;border-radius:999px}
+    .btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:12px 16px;border:1px solid var(--border);background:#fff;color:var(--ink);font-weight:700}
+    .btn.primary{background:var(--brand);border-color:#8f1515;color:#fff}
+    .band{background:#fff;border:1px solid var(--border);border-left:4px solid var(--brand);border-radius:12px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .section-title{font-size:28px;margin:0 0 10px}
+    .section-lead{color:var(--muted);max-width:78ch}
+    .grid-2{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+    .card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px}
+    .map-section{padding:24px 0;border-top:none}
+    .map-img{display:block;width:100%;max-width:1024px;margin:0 auto;border-radius:16px;border:1px solid var(--border)}
+    .ob-section{background:linear-gradient(180deg, #fff, #fff7f7);border-top:1px solid var(--border)}
+    .ob-grid{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:center}
+    .ob-portrait img{width:100%;height:auto;display:block}
+    @media (max-width:980px){.grid-2{grid-template-columns:1fr}.ob-grid{grid-template-columns:1fr}}
+    input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--border)}
+    /* Galerie photos — mix 16:9 et 9:16 */
+    .gallery{position:relative;display:flex;align-items:center;gap:12px;padding:12px 20px}
+    .track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0;scroll-behavior:smooth;min-height:280px}
+    .slide{scroll-snap-align:center;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
+    .slide img{display:block;width:100%;height:100%;object-fit:contain}
+    .slide.r9-16{flex:0 0 clamp(220px,46vw,520px);aspect-ratio:9/16}
+    .slide.r16-9{flex:0 0 clamp(340px,88vw,1000px);aspect-ratio:16/9}
+    .gal-btn{border:none;background:var(--brand);color:#fff;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+    @media (max-width:720px){.gal-btn{position:sticky;left:8px}.slide.r9-16{flex-basis:70vw}.slide.r16-9{flex-basis:92vw}}
+    /* Footer */
+    footer{background:#0f0f0f;color:#d8d8d8}
+    footer .container{padding:24px 20px}
+    .footgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+    .logos{display:flex;gap:12px;align-items:center;justify-content:flex-end}
+    .logos img{height:36px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="./assets/logo-fulanistan.webp" alt="Logo Fulanistan" class="logo"/>
+        <strong>Fulanistan</strong>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#charte">Charte</a></li>
+          <li><a href="#soutenir" class="cta">Nous soutenir</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="accueil">
+    <!-- HÉRO -->
+    <section class="hero" aria-label="Bannière drapeau">
+      <img src="./assets/drapeau-fulanistan-rouge.webp" alt="Drapeau du Fulanistan">
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="intro" aria-labelledby="hero-title">
+      <div class="container">
+        <span class="kicker">Projet Fulanistan Fouta Toro</span>
+        <h1 id="hero-title">Restaurer le Fouta Toro, servir les populations, honorer l’héritage</h1>
+        <p class="section-lead">Initiative portée par Ousmane Badara pour préserver le patrimoine islamique et peul, déployer un réseau de santé de proximité le long de la Nationale 2, promouvoir l’éducation, la langue et les valeurs qui rassemblent le Fouta.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+          <a class="btn primary" href="https://www.leetchi.com/fr/contribution/projet-fulanistan-4080503/amount" target="_blank" rel="noopener">Contribuer maintenant</a>
+          <a class="btn" href="#charte">Lire la Charte</a>
+          <a class="btn" href="#contact">Nous contacter</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOUS SOUTENIR -->
+    <section id="soutenir" aria-labelledby="don-title">
+      <div class="container">
+        <div class="band">
+          <div>
+            <strong id="don-title">Nous soutenir</strong>
+            <div class="small" style="color:var(--muted)">Chaque contribution finance des actions utiles, de la santé au patrimoine.</div>
+          </div>
+          <a class="btn primary" href="https://www.leetchi.com/fr/contribution/projet-fulanistan-4080503/amount" target="_blank" rel="noopener">Accéder à la cagnotte</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARTE -->
+    <section class="map-section" aria-label="Carte du Fouta Toro">
+      <div class="container">
+        <img src="./assets/carte-fouta-toro.webp" alt="Carte du Fouta Toro" title="Carte du Fouta Toro" class="map-img">
+      </div>
+    </section>
+
+    <!-- CHARTE -->
+    <section id="charte" aria-labelledby="charte-title">
+      <div class="container">
+        <h2 class="section-title" id="charte-title">Charte du projet</h2>
+        <p class="section-lead">Neuf engagements concrets pour le Fouta, suivis de notre philosophie directrice.</p>
+        <div class="card">
+          <ol>
+            <li><strong>Monuments, restauration et mémoire</strong><br>Nous réalisons d’abord un inventaire rigoureux des sites du Fouta qui portent notre histoire, comme les mosquées, les mausolées, les bibliothèques, les lieux de pouvoir et les champs de bataille. L’objectif est de documenter chaque site, d’évaluer son état et de prioriser les interventions. Nous restaurons ensuite les édifices menacés, nous consolidons les structures fragiles, puis nous mettons en valeur ces lieux avec une signalétique claire, des plaques explicatives et des places d’honneur dédiées aux grandes figures du Fouta. Ce parcours mémoriel vivant permet de transmettre la mémoire, de renforcer la fierté et d’ouvrir ces richesses aux jeunes, aux chercheurs et aux visiteurs.</li>
+            <li><strong>Réseau santé de proximité le long de la Nationale 2</strong><br>Le projet consiste à construire et aménager de petites unités de santé tous les 30 kilomètres le long de la Nationale 2 qui traverse le Fouta. Chaque unité comprend au minimum un médecin généraliste, un cardiologue, un pneumologue et un gynécologue. Les centres disposent des équipements essentiels pour les soins primaires, de la pharmacie de base, de la chaîne du froid et d’une maternité sécurisée. Un système de référence et de transport d’urgence relie ces unités entre elles et vers des plateaux techniques plus complets. La télémédecine soutient les cas complexes. Cette organisation réduit les distances à parcourir, diminue les délais de prise en charge et améliore durablement les indicateurs de santé.</li>
+            <li><strong>Éducation, femmes et enfants, transmission des valeurs</strong><br>Nous accordons une place particulière à l’éducation des femmes et des enfants. Nous encourageons le dépassement de soi, la solidarité, l’engagement au service de la communauté et la protection des plus vulnérables. Nous valorisons, estimons et protégeons les mères, les filles et les garçons afin qu’ils deviennent les meilleurs ambassadeurs du Fouta. Nous rappelons le respect et la vénération dus aux personnes âgées et aux figures historiques. Nous soutenons les parcours scolaires, les clubs de lecture, les bourses et le mentorat, afin de former une génération instruite, responsable et fière de son héritage.</li>
+            <li><strong>Arts martiaux et civisme</strong><br>Nous sensibilisons les hommes valides du Fouta, âgés de 6 à 72 ans, à la pratique des arts martiaux. Cette démarche développe la discipline, le courage et l’esprit de service. Elle renforce l’aptitude à défendre et protéger la patrie en cohérence avec les institutions nationales. Des clubs locaux, un encadrement qualifié et un calendrier d’évaluations assurent un apprentissage sérieux et progressif. L’objectif est de former des citoyens exemplaires, forts de corps et d’esprit, respectueux de la loi et utiles à la nation.</li>
+            <li><strong>Identité collective et symbole fédérateur</strong><br>Nous créons un drapeau ou un symbole qui incarne nos valeurs et nos principes. Ce signe distinctif permet à chaque habitant du Fouta de s’identifier à une même vision. Une charte d’usage précise les contextes d’affichage, l’enseignement de ce symbole à l’école et son emploi lors des événements communautaires. Il s’agit d’un repère moral et culturel qui nous rassemble, qui nous ressemble et qui nous guide dans nos actions.</li>
+            <li><strong>Diaspora et économie morale</strong><br>Nous encourageons la diaspora du Fouta à investir dans des secteurs utiles pour la région. Nous demandons un engagement fondé sur la confiance, le professionnalisme et l’honnêteté. Un guichet régional oriente les porteurs de projets, propose des mécanismes de co-investissement et valorise les initiatives exemplaires. Cette dynamique renforce l’emploi local, améliore les services et projette une image positive du Fouta dans tout le pays.</li>
+            <li><strong>Média pulaar, langue et savoir</strong><br>Nous créons un média en langue pulaar pour protéger et promouvoir nos valeurs islamiques et culturelles. Nous écrivons, lisons, enseignons et transmettons en pulaar, tout en encourageant la pratique d’au moins quatre langues, notamment l’arabe, le pulaar, le wolof et une langue de travail comme l’anglais ou le français. La langue peule est non négociable au Fouta et chacun est invité à la respecter et à la pratiquer lorsqu’il séjourne dans la région. Un collège de grands savants du Fouta traduit le Coran en pulaar et veille à sa diffusion dans les foyers. Nous rédigeons également un ouvrage de référence sur l’histoire complète du Fouta Toro pour éclairer notre passé et orienter nos pas.</li>
+            <li><strong>Compagnie de transport porteuse d’image</strong><br>Nous créons une compagnie de transport automobile qui véhicule une image positive du Fouta à travers le Sénégal. La compagnie incarne les standards d’éthique, de ponctualité, de sécurité et de qualité de service que nous défendons. Elle facilite la mobilité des habitants, soutient l’économie locale et porte haut nos couleurs et nos valeurs sur les routes du pays.</li>
+            <li><strong>Rayonnement et bienfaisance à l’échelle nationale et sahélienne</strong><br>Nous agissons pour que le Fouta devienne une locomotive de grandeur et d’unité au Sénégal, puis, selon nos moyens, dans la sous-région sahélienne. Nous multiplions les réalisations utiles et les actes de bienfaisance menés par nos acteurs économiques et sociaux. Notre ambition est d’inspirer, d’aider et d’unir, en diffusant des modèles concrets qui améliorent la vie des populations.</li>
+            <li><strong>Philosophie directrice</strong><br>Nous plaçons Dieu en premier dans tout ce que nous entreprenons et nous mettons notre confiance en Lui. Le succès appartient à Dieu et dépend de Sa volonté, quelle que soit l’ampleur de nos efforts. La solidarité, la miséricorde et la charité entre nous sont des devoirs sacrés. Lorsque l’un de nous réussit, c’est toute la communauté qui en bénéficie. Tout ce qui contredit ce principe nous éloigne du bien. Nous nous engageons donc à préserver cette règle qui fonde notre cohésion. Après le Prophète et ses nobles compagnons, nous vénérons l’exemple de Thierno Suleyman Baal. Il incarne la grandeur et la noblesse du Fouta. Nous mettons tout en œuvre pour préserver, enseigner et transmettre son œuvre afin que chaque enfant du Fouta puisse y trouver un modèle d’élévation morale, de courage et de service.</li>
+          </ol>
+          <p style="margin-top:12px"><a class="btn" href="./assets/charte.pdf" download>Télécharger la Charte</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- À PROPOS -->
+    <section id="apropos" class="ob-section" aria-labelledby="apropos-title">
+      <div class="container ob-grid">
+        <div>
+          <h2 class="section-title" id="apropos-title">Ousmane Badara</h2>
+          <p class="section-lead">Également connu sous le nom Alpha 5.20, fondateur du collectif et label Ghetto Fabulous Gang. Rappeur, acteur et auteur sénégalais actif en France, il a porté de nombreux projets musicaux et un film indépendant, African Gangster, et a publié l’ouvrage <em>Les vrais négros ne meurent pas</em>. Il met aujourd’hui son expérience au service du Fouta à travers le projet Fulanistan.</p>
+        </div>
+        <div class="ob-portrait">
+          <img src="./assets/ousmane-badara.webp" alt="Ousmane Badara">
+        </div>
+      </div>
+    </section>
+
+    <!-- MESSAGE DU PRÉSIDENT -->
+    <section id="message-president" aria-labelledby="message-title">
+      <div class="container">
+        <div class="card">
+          <h2 class="section-title" id="message-title">Message du Président de l’Association des Disciples de Souleymane</h2>
+          <p><em>Pour une mémoire restaurée, pour une histoire honorée</em></p>
+          <p>Chers compatriotes, chers amis du patrimoine,</p>
+          <p>Le Fouta Toro , berceau d’une histoire riche et profonde, abrite des lieux qui portent encore les empreintes vivantes de nos luttes, de notre foi, et de notre dignité. C’est ici que des figures comme Souleymane Baal, Almamy Abdul, et tant d’autres ont élevé la voix contre l’injustice, ont défendu la vérité, et ont bâti les fondements d’un héritage spirituel, intellectuel et politique qui mérite d’être reconnu à sa juste valeur.</p>
+          <p>Aujourd’hui, cet héritage est menacé. Les sites historiques tombent en ruine, les mausolées se dégradent, les témoignages matériels de notre grandeur sombrent dans l’oubli. Pourtant, sans mémoire restaurée, il ne peut y avoir de fierté nationale pleine et entière. Ce que nous laissons à l’abandon, d’autres le récupèrent, le redéfinissent ou l’effacent.</p>
+          <p>C’est pourquoi l’Association des Disciples de Souleymane s’est engagée résolument dans la restauration et la rénovation des lieux historiques du Fouta Toro. Ce combat est bien plus qu’un chantier architectural, il s’agit d’un devoir moral, d’un acte de justice envers nos ancêtres, et d’un geste de responsabilité envers nos enfants.</p>
+          <p>Le Sénégal ne peut continuer à célébrer son passé tout en négligeant les fondations matérielles de ce passé. Nous avons le devoir de rendre hommage à notre histoire avec la dignité qu’elle mérite. Il ne suffit pas de chanter les louanges des héros de la résistance, des bâtisseurs de savoir, des guides spirituels, nous devons aussi préserver les lieux qui ont été les théâtres silencieux de leur combat.</p>
+          <p>Nous appelons à une mobilisation collective. Le patrimoine du Fouta Toro appartient à toute la nation. Restaurer ces sites, c’est rappeler que l’histoire du Sénégal n’a pas commencé avec la colonisation, mais bien avant, dans des royaumes organisés, dans des cercles de savoir, dans des sociétés debout, souveraines et spirituellement riches.</p>
+          <p>L’heure est venue de présenter au monde une histoire sénégalaise digne, complète, enracinée. Une histoire qui ne commence pas à Saint-Louis ni à Dakar, mais qui prend source dans les terres fertiles du Nord, dans les sentiers du Toro, dans les silences des vieilles pierres, dans la voix des griots et les prières des marabouts.</p>
+          <p>Nous comptons sur le soutien de tous, autorités publiques, citoyens, historiens, architectes, artistes, croyants et amoureux du patrimoine. Ensemble, rendons au Futatoro la place qu’il mérite dans la mémoire nationale. Ensemble, honorons les traces de Souleymane et de ses disciples.</p>
+          <p>Pour une histoire restaurée, pour un avenir enraciné.</p>
+          <p><strong>Le Président<br>Association des Disciples de Souleymane</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHOTOS -->
+    <section id="photos" aria-labelledby="photos-title">
+      <div class="container">
+        <h2 class="section-title" id="photos-title">Photos du Fouta</h2>
+      </div>
+      <div class="gallery">
+        <button class="gal-btn prev" aria-label="Précédent">‹</button>
+        <div class="track" id="gallery-track" tabindex="0" aria-label="Carrousel de photos"></div>
+        <button class="gal-btn next" aria-label="Suivant">›</button>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container grid-2">
+        <div>
+          <h2 class="section-title" id="contact-title">Contact</h2>
+          <p class="section-lead">Écrivez-nous pour les partenariats, les dons en nature et la presse.</p>
+          <div class="card">
+            <form name="contact" method="post" data-netlify="true" class="form-grid">
+              <input type="hidden" name="form-name" value="contact" />
+              <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div>
+                  <label for="nom">Nom</label>
+                  <input id="nom" name="nom" required />
+                </div>
+                <div>
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" required />
+                </div>
+              </div>
+              <div style="margin-top:8px">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+              </div>
+              <button class="btn primary" type="submit" style="margin-top:8px">Envoyer</button>
+              <p class="small" style="color:var(--muted);margin-top:8px">Ou par mail direct, <a href="mailto:contact@fulanistanprojet.com">contact@fulanistanprojet.com</a>.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container footgrid">
+      <div>© <span id="yr"></span> Fulanistan. Tous droits réservés.</div>
+      <div class="logos">
+        <img src="./assets/logo-fulanistan.webp" alt="Logo Fulanistan" title="Logo Fulanistan">
+        <img src="./assets/logo-suleyman-disciples.webp" alt="Logo Suleyman Disciples" title="Logo Suleyman Disciples">
+      </div>
+    </div>
+  </footer>
+
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+  <script>
+    // Galerie photos dynamique avec ratio automatique
+    (function(){
+      const track = document.getElementById('gallery-track');
+      if(!track) return;
+      const total = 58;
+      for(let i=1;i<=total;i++){
+        const fig=document.createElement('figure');
+        fig.className='slide';
+        const img=document.createElement('img');
+        img.loading='lazy'; img.decoding='async';
+        img.alt='Photo Fouta '+i;
+        const p=`./assets/PHOTO FOUTA/PHOTOS FOUTA (${i}).webp`; img.src=encodeURI(p);
+        img.addEventListener('load', ()=>{
+          const r = (img.naturalWidth||1)/(img.naturalHeight||1);
+          fig.classList.add(r >= 1.3 ? 'r16-9' : 'r9-16');
+        });
+        fig.appendChild(img);
+        track.appendChild(fig);
+      }
+      const prev=document.querySelector('.gal-btn.prev');
+      const next=document.querySelector('.gal-btn.next');
+      const step=()=>Math.min(track.clientWidth*0.8, 900);
+      prev && prev.addEventListener('click',()=>track.scrollBy({left:-step(),behavior:'smooth'}));
+      next && next.addEventListener('click',()=>track.scrollBy({left: step(),behavior:'smooth'}));
+    })();
+  </script>
+
+  <!-- Lightbox fullscreen -->
+  <div id="lb" aria-hidden="true" style="position:fixed;inset:0;display:none;background:rgba(0,0,0,.92);z-index:9999;touch-action:none;">
+    <button id="lbClose" aria-label="Fermer" style="position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:10px;padding:10px 12px;font-weight:700;z-index:2;pointer-events:auto;">✕</button>
+    <button id="lbPrev" aria-label="Précédent" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);color:#fff;border:none;width:44px;height:44px;border-radius:50%;z-index:2;pointer-events:auto;">‹</button>
+    <button id="lbNext" aria-label="Suivant" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);color:#fff;border:none;width:44px;height:44px;border-radius:50%;z-index:2;pointer-events:auto;">›</button>
+    <div id="lbStage" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:1;">
+      <img id="lbImg" alt="photo en plein écran" style="max-width:100%;max-height:100%;object-fit:contain;transform-origin:center center;"/>
+    </div>
+  </div>
+
+
+<script>
+
+  // Lightbox with swipe, double-tap zoom/close, pinch zoom, and fixed z-index buttons
+  (function(){
+    const lb = document.getElementById('lb');
+    const lbImg = document.getElementById('lbImg');
+    const lbPrev = document.getElementById('lbPrev');
+    const lbNext = document.getElementById('lbNext');
+    const lbClose = document.getElementById('lbClose');
+    const track = document.getElementById('gallery-track');
+    if(!lb || !track) return;
+
+    let currentIndex = 0;
+    let scale = 1, baseScale = 1, startDist = 0;
+    let lastTap = 0;
+    let panX = 0, panY = 0;
+    let lastX = 0, lastY = 0;
+    let activePointers = new Map();
+
+    const slides = () => Array.from(track.querySelectorAll('figure.slide img'));
+    function openAt(index){
+      const imgs = slides();
+      if(imgs.length === 0) return;
+      currentIndex = Math.max(0, Math.min(index, imgs.length-1));
+      lbImg.src = imgs[currentIndex].src;
+      resetTransform();
+      lb.style.display = 'block';
+      lb.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLB(){
+      lb.style.display = 'none';
+      lb.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+      resetTransform();
+    }
+    function next(){ openAt(currentIndex+1); }
+    function prev(){ openAt(currentIndex-1); }
+
+    function resetTransform(){
+      scale = 1; panX = 0; panY = 0;
+      lbImg.style.transform = `translate(0px,0px) scale(1)`;
+    }
+    // Attach open handlers
+    track.addEventListener('click', (e)=>{
+      const img = e.target.closest('img');
+      if(!img) return;
+      const imgs = slides();
+      const idx = imgs.indexOf(img);
+      if(idx >= 0) openAt(idx);
+    });
+
+    // Close buttons
+    lbClose.addEventListener('click', closeLB);
+    lb.addEventListener('click', (e)=>{
+      // close when clicking backdrop (outside stage)
+      if(e.target === lb) closeLB();
+    });
+    // close if tapping stage (empty areas) and not zoomed
+    const stage = document.getElementById('lbStage');
+    if(stage){
+      stage.addEventListener('click', (e)=>{
+        if(e.target === stage && scale===1){ closeLB(); }
+      });
+    }
+
+    lbNext.addEventListener('click', next);
+    lbPrev.addEventListener('click', prev);
+    window.addEventListener('keydown', (e)=>{
+      if(lb.style.display !== 'block') return;
+      if(e.key === 'Escape') closeLB();
+      else if(e.key === 'ArrowRight') next();
+      else if(e.key === 'ArrowLeft') prev();
+    });
+
+    // Double-tap: if not zoomed -> close; if zoomed -> reset to 1x
+    lbImg.addEventListener('pointerdown', (e)=>{
+      const now = Date.now();
+      if(now - lastTap < 300){
+        if(scale <= 1){ closeLB(); }
+        else {
+          scale = 1; baseScale = 1; panX = 0; panY = 0;
+          lbImg.style.transition = 'transform .15s ease-out';
+          lbImg.style.transform = `translate(0px,0px) scale(1)`;
+          setTimeout(()=>lbImg.style.transition='none', 160);
+        }
+        e.preventDefault();
+        return;
+      }
+      lastTap = now;
+    }, {passive:false});
+    // Desktop double-click support
+    lbImg.addEventListener('dblclick', (e)=>{
+      if(scale <= 1){ closeLB(); }
+      else {
+        scale = 1; baseScale = 1; panX = 0; panY = 0;
+        lbImg.style.transition = 'transform .15s ease-out';
+        lbImg.style.transform = `translate(0px,0px) scale(1)`;
+        setTimeout(()=>lbImg.style.transition='none', 160);
+      }
+      e.preventDefault();
+    });
+
+
+    // Double-tap on stage to close if not zoomed
+    if(stage){ 
+      let lastStageTap = 0;
+      stage.addEventListener('dblclick', (e)=>{ if(scale<=1){ closeLB(); } });
+      stage.addEventListener('pointerdown', (e)=>{
+        if(e.target !== stage) return;
+        const now = Date.now();
+        if(now - lastStageTap < 300 && scale===1){ closeLB(); e.preventDefault(); }
+        lastStageTap = now;
+      });
+    }
+    // Double-tap on image: if not zoomed -> close, else toggle zoom
+    lbImg.addEventListener('pointerdown', (e)=>{
+      const now2 = Date.now();
+      if(now2 - lastTap < 300){\n        if(scale<=1){ closeLB(); } else {\n          scale = 1; baseScale = 1; panX=0; panY=0; lbImg.style.transition='transform .15s'; lbImg.style.transform='translate(0px,0px) scale(1)'; setTimeout(()=>lbImg.style.transition='none',160);\n        }\n        e.preventDefault(); return;\n      }\n      lastTap = now2;\n    }, {passive:false});\n    // Pointer events for pinch zoom and pan
+    lbImg.addEventListener('pointerdown', (e)=>{
+      lbImg.setPointerCapture(e.pointerId);
+      activePointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+      lastX = e.clientX; lastY = e.clientY;
+    });
+    lbImg.addEventListener('pointermove', (e)=>{
+      if(!activePointers.has(e.pointerId)) return;
+      const prevP = activePointers.get(e.pointerId);
+      activePointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+
+      if(activePointers.size === 2){
+        const pts = Array.from(activePointers.values());
+        const dx = pts[0].x - pts[1].x;
+        const dy = pts[0].y - pts[1].y;
+        const dist = Math.hypot(dx, dy);
+        if(startDist === 0) startDist = dist;
+        const factor = dist / startDist;
+        scale = Math.max(1, Math.min(4, baseScale * factor));
+        lbImg.style.transform = `translate(${panX}px,${panY}px) scale(${scale})`;
+      } else if(activePointers.size === 1 && scale > 1){
+        // Pan when zoomed
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX; lastY = e.clientY;
+        panX += dx; panY += dy;
+        lbImg.style.transform = `translate(${panX}px,${panY}px) scale(${scale})`;
+      }
+      e.preventDefault();
+    });
+    lbImg.addEventListener('pointerup', (e)=>{
+      activePointers.delete(e.pointerId);
+      if(activePointers.size < 2){
+        baseScale = scale;
+        startDist = 0;
+      }
+    });
+    lbImg.addEventListener('pointercancel', (e)=>{
+      activePointers.delete(e.pointerId);
+      baseScale = scale; startDist = 0;
+    });
+
+    // Swipe navigation when not zoomed
+    let touchStartX = 0, touchEndX = 0;
+    lbImg.addEventListener('touchstart', (e)=>{ if(e.touches.length===1){ touchStartX = e.touches[0].clientX; }}, {passive:true});
+    lbImg.addEventListener('touchend', (e)=>{
+      if(scale>1) return;
+      touchEndX = (e.changedTouches[0]||{}).clientX || 0;
+      const delta = touchEndX - touchStartX;
+      if(Math.abs(delta) > 50){ delta < 0 ? next() : prev(); }
+    });
+
+  })();
+
+</script>
+
+  <!-- Lightbox fullscreen (v15) -->
+  <style>
+    #lb{position:fixed;inset:0;display:none;background:rgba(0,0,0,.94);z-index:9998;}
+    #lbStage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;z-index:9999;}
+    #lbImg{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center center;z-index:1000;pointer-events:auto;}
+    .lb-btn{position:absolute;background:rgba(255,255,255,.16);color:#fff;border:none;border-radius:12px;backdrop-filter: blur(4px);z-index:1001;pointer-events:auto;user-select:none;cursor:pointer}
+    #lbClose{top:calc(12px + env(safe-area-inset-top));right:12px;padding:10px 12px;font-weight:700}
+    #lbPrev, #lbNext{top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%}
+    #lbPrev{left:10px} #lbNext{right:10px}
+  </style>
+  <div id="lb" aria-hidden="true">
+    <div id="lbStage">
+      <img id="lbImg" alt="photo en plein écran"/>
+    </div>
+    <button id="lbClose" class="lb-btn" aria-label="Fermer">✕</button>
+    <button id="lbPrev" class="lb-btn" aria-label="Précédent">‹</button>
+    <button id="lbNext" class="lb-btn" aria-label="Suivant">›</button>
+  </div>
+  <script>
+    // Lightbox v15: robust events, dblclick/double-tap close, pinch-zoom, swipe, buttons on top
+    (function(){
+      const track = document.getElementById('gallery-track');
+      if(!track) return;
+      const lb = document.getElementById('lb');
+      const stage = document.getElementById('lbStage');
+      const img = document.getElementById('lbImg');
+      const btnClose = document.getElementById('lbClose');
+      const btnPrev  = document.getElementById('lbPrev');
+      const btnNext  = document.getElementById('lbNext');
+
+      let current = 0;
+      const slides = () => Array.from(track.querySelectorAll('figure.slide img'));
+
+      // Open/close
+      function openAt(i){
+        const list = slides(); if(!list.length) return;
+        current = Math.max(0, Math.min(i, list.length-1));
+        img.src = list[current].src;
+        reset();
+        lb.style.display = 'block';
+        lb.setAttribute('aria-hidden','false');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeLB(){
+        lb.style.display = 'none';
+        lb.setAttribute('aria-hidden','true');
+        document.body.style.overflow = '';
+        reset();
+      }
+      function next(){ openAt(current+1); }
+      function prev(){ openAt(current-1); }
+
+      // Attach open on track images
+      track.addEventListener('click', (e)=>{
+        const el = e.target.closest('img');
+        if(!el) return;
+        const list = slides();
+        const idx = list.indexOf(el);
+        if(idx >= 0) openAt(idx);
+      });
+
+      // Buttons
+      btnClose.addEventListener('click', closeLB);
+      btnNext.addEventListener('click', next);
+      btnPrev.addEventListener('click', prev);
+
+      // Keyboard
+      window.addEventListener('keydown', (e)=>{
+        if(lb.style.display !== 'block') return;
+        if(e.key === 'Escape') closeLB();
+        else if(e.key === 'ArrowRight') next();
+        else if(e.key === 'ArrowLeft') prev();
+      });
+
+      // Transform state
+      let scale=1, baseScale=1, panX=0, panY=0, startDist=0;
+      let lastTapTime=0, lastTapX=0, lastTapY=0;
+      let startX=0, startY=0;
+      let pointers = new Map();
+
+      function reset(){
+        scale=1;baseScale=1;panX=0;panY=0;startDist=0;
+        img.style.transition='transform .12s ease-out';
+        img.style.transform='translate(0px,0px) scale(1)';
+        setTimeout(()=>img.style.transition='none', 140);
+      }
+
+      // Helper: distance between 2 active pointers
+      function dist(){
+        const pts = Array.from(pointers.values());
+        if(pts.length<2) return 0;
+        const dx = pts[0].x - pts[1].x, dy = pts[0].y - pts[1].y;
+        return Math.hypot(dx,dy);
+      }
+
+      // Pointer events on stage/img (use capture to ensure we get them)
+      const opts = {passive:false};
+
+      img.addEventListener('pointerdown', (e)=>{
+        img.setPointerCapture(e.pointerId);
+        pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+        startX = e.clientX; startY = e.clientY;
+
+        // Double-tap detection (distance threshold to avoid mis-trigger on pan)
+        const now = Date.now();
+        const dt = now - lastTapTime;
+        const mov = Math.hypot(e.clientX - lastTapX, e.clientY - lastTapY);
+        if(dt < 300 && mov < 20){
+          // If not zoomed -> close; else reset to 1x
+          if(scale <= 1){ closeLB(); }
+          else { reset(); }
+          e.preventDefault();
+          lastTapTime = 0; // reset
+          return;
+        }
+        lastTapTime = now; lastTapX = e.clientX; lastTapY = e.clientY;
+      }, opts);
+
+      img.addEventListener('pointermove', (e)=>{
+        if(!pointers.has(e.pointerId)) return;
+        const prev = pointers.get(e.pointerId);
+        pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+
+        if(pointers.size === 2){
+          const d = dist();
+          if(startDist === 0) startDist = d;
+          const factor = d / (startDist || d);
+          scale = Math.max(1, Math.min(4, baseScale * factor));
+          img.style.transform = `translate(${panX}px,${panY}px) scale(${scale})`;
+          e.preventDefault();
+        } else if(pointers.size === 1 && scale > 1){
+          const dx = e.clientX - prev.x;
+          const dy = e.clientY - prev.y;
+          panX += dx; panY += dy;
+          img.style.transform = `translate(${panX}px,${panY}px) scale(${scale})`;
+          e.preventDefault();
+        }
+      }, opts);
+
+      function endPointer(e){
+        pointers.delete(e.pointerId);
+        if(pointers.size < 2){
+          baseScale = scale;
+          startDist = 0;
+        }
+      }
+      img.addEventListener('pointerup', endPointer, opts);
+      img.addEventListener('pointercancel', endPointer, opts);
+
+      // Swipe navigation when not zoomed (touch)
+      let touchStartX=0, touchEndX=0;
+      img.addEventListener('touchstart', (e)=>{
+        if(e.touches.length===1){ touchStartX = e.touches[0].clientX; }
+      }, {passive:true});
+      img.addEventListener('touchend', (e)=>{
+        if(scale>1) return;
+        const t = e.changedTouches[0]; if(!t) return;
+        touchEndX = t.clientX;
+        const dx = touchEndX - touchStartX;
+        if(Math.abs(dx) > 60){ dx < 0 ? next() : prev(); }
+      });
+
+      // Click on backdrop outside stage closes
+      lb.addEventListener('click', (e)=>{ if(e.target === lb) closeLB(); });
+
+      // Desktop double-click explicit
+      img.addEventListener('dblclick', (e)=>{
+        if(scale <= 1){ closeLB(); }
+        else { reset(); }
+        e.preventDefault();
+      }, false);
+
+    })();
+  </script>
+
+</body>
+</html>
